@@ -1,0 +1,17 @@
+:root{
+    margin: 1rem;
+}
+
+p{
+    margin-bottom: 1rem;
+}
+
+button{
+    display:inline-block;
+    padding: 8px;
+    margin-right: 1rem;
+}
+
+.buttons{
+    margin-bottom: 4rem;
+}
