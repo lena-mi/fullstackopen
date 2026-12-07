@@ -1,4 +1,8 @@
 import { useState } from 'react'
+import Filter from './Filter'
+import Input from './Input'
+import PersonForm from './PersonForm'
+import Person from './Person'
 
 const App = () => {
   const [persons, setPersons] = useState([
@@ -22,8 +26,6 @@ const App = () => {
   const handleNewNumber = (event) => {
     setNewNumber(event.target.value)
   }
-
-  
   const numbersFiltered = persons.filter(
     (person) => (person.name.toLowerCase().includes(newFilter.toLowerCase()))
   )
@@ -46,31 +48,16 @@ const App = () => {
       setNewNumber('')
 
     }
-
   }
 
   return (
     <div>
-      {/*this is temporary here, just for debuggin*/}
-      <div>debug: {newFilter}</div>
-
-      <div>
-        filter shown with <input value={newFilter} onChange={handleNewFilter} name="filter" type="search" placeholder="search..."/>
-      </div>
-
-
       <h2>Phonebook</h2>
-      <form onSubmit={addName}>
-        <div>
-          name: <input value ={newName} onChange={handleNewName}/>
-          phone number: <input value ={newNumber} onChange={handleNewNumber}/>
-        </div>
-        <div>
-          <button type="submit">add</button>
-        </div>
-      </form>
+      <Filter value={newFilter} onChange={handleNewFilter} />
+      <PersonForm newName={newName} handleNewName={handleNewName} addName={addName} newNumber={newNumber} handleNewNumber={handleNewNumber}/>
+      
       <h2>Numbers</h2>
-      {numbersFiltered.map((i)=> <p key={i.name}>{i.name} {i.number}</p>)}
+      {numbersFiltered.map((i)=> <Person key={i.name} name={i.name} number={i.number}/>)}
     </div>
   )
 }
