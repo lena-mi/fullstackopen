@@ -1,0 +1,22 @@
+:root{
+    display: inline-block;
+}
+
+form{
+    width: 50%;
+}
+
+input{
+    display: block;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+button{
+    width: 100%; 
+}
+
+h2{
+    margin-top: 2rem;
+    margin-bottom: 0rem;
+}
