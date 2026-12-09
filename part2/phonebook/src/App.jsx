@@ -44,6 +44,18 @@ const App = () => {
   const numbersFiltered = persons.filter(
     (person) => (person.name.toLowerCase().includes(newFilter.toLowerCase()))
   )
+
+  const handleDelete = (id) => {
+    if (window.confirm(`Are you sure you want to delete ${id} from the Phonebook?`)) {
+      return (
+        personService.remove(id)
+          .then(() => {
+            setPersons(persons.filter((person) => person.id !== id))
+          }
+        )
+      )
+    }
+  }
   
 
   const addName = (event) => {
@@ -74,7 +86,15 @@ const App = () => {
       <PersonForm newName={newName} handleNewName={handleNewName} addName={addName} newNumber={newNumber} handleNewNumber={handleNewNumber}/>
       
       <h2>Numbers</h2>
-      {numbersFiltered.map((i)=> <Person key={i.name} name={i.name} number={i.number}/>)}
+      <h2>Numbers</h2>
+      {numbersFiltered.map((person) => (
+        <Person
+          key={person.id}
+          name={person.name}
+          number={person.number}
+          handleDelete={() => handleDelete(person.id, person.name)}
+        />
+      ))}
     </div>
   )
 }

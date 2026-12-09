@@ -1,7 +1,9 @@
-const Person = (props) => {
-    return(
-        <p>{props.name} {props.number}</p>
-    )
+const Person = ({ name, number, handleDelete }) => {
+  return (
+    <p>
+      {name} {number} <button onClick={handleDelete}>delete</button>
+    </p>
+  )
 }
 
-export default Person;
+export default Person
