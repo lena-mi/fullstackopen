@@ -4,6 +4,7 @@ import Filter from './Filter'
 import PersonForm from './PersonForm'
 import Person from './Person'
 import axios from 'axios'
+import personService from './services/persons'
 
 
 const App = () => {
@@ -19,6 +20,8 @@ const App = () => {
       })
   }
   useEffect(hook, [])
+
+  
 
   console.log('render', persons.length, 'persons')
 
@@ -50,14 +53,16 @@ const App = () => {
       alert(`${newName} is already added to phonebook`)
     } 
     else{
-      const nameObject = {
+      const personObject = {
         name: newName,
         number: newNumber
       }
-      /*setPersons updates array, setNewName('')clears the input*/
-      setPersons(persons.concat(nameObject))
-      setNewName('')
-      setNewNumber('')
+
+      personService.create(personObject).then((returnedPerson) => {
+        setPersons(persons.concat(returnedPerson))
+        setNewName('')
+        setNewNumber('')
+      })
 
     }
   }
