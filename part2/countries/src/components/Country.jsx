@@ -1,12 +1,13 @@
-export const CountryShort = ({country}) => {
-  return (
-    <p>
-      {country.name.common}
-    </p>
-  )
-}
+export const CountryShort = ({ country, isShown, handleShow }) => (
+  <p>
+    {country.name.common}
+    <button className="show-btn" onClick={handleShow}>
+      {isShown ? 'hide' : 'show'}
+    </button>
+  </p>
+)
 
-export const CountryFull = ({country}) => {
+export const CountryFull = ({country, handleShow}) => {
   return (
     <div className = "country">
       <h1>{country.name.common}</h1>

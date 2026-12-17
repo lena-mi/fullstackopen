@@ -7,15 +7,25 @@ import Search from './components/Search.jsx'
 
 function App() {
   
+  
   const [countries, setCountries] = useState([])
   const [search, setSearch] = useState('')
 
   const [notificationMessage, setNotificationMessage] = useState(null)
   const [notificationType, setNotificationType] = useState('')
 
+  const [shownCountry, setShownCountry] = useState(null)
+
+  const handleShow = (countryCode) => {
+    setShownCountry(current =>
+      current === countryCode ? null : countryCode
+    )
+  }
+
   const handleNewSearch = (event) => {
     setSearch(event.target.value)
   }
+
 
   const showNotification = (message, type) => {
     setNotificationMessage(message)
@@ -56,15 +66,16 @@ function App() {
         onChange={handleNewSearch}
       />
       {countriesFiltered.map((country) => (
-        countriesFiltered.length === 1
-        ? <CountryFull 
-            key={country.name.common}
+        <div key={country.cca3}>
+          <CountryShort
             country={country}
+            isShown={shownCountry === country.cca3}
+            handleShow={() => handleShow(country.cca3)}
           />
-        : <CountryShort 
-            key={country.name.common}
-            country={country}
-          />
+          {shownCountry === country.cca3 &&
+            <CountryFull country={country} />
+          }
+        </div>
       ))}
     </>
   )
