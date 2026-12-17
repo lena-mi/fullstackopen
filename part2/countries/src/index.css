@@ -1,0 +1,40 @@
+:root{
+    display: inline-block;
+}
+
+form{
+    width: 50%;
+}
+
+input{
+    display: block;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+button{
+    width: 100%; 
+}
+
+h2{
+    margin-top: 2rem;
+    margin-bottom: 0rem;
+}
+
+.success,
+.error {
+  background: lightgrey;
+  font-size: 20px;
+  border-style: solid;
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.success {
+  color: green;
+}
+
+.error {
+  color: red;
+}
