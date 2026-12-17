@@ -38,3 +38,7 @@ h2{
 .error {
   color: red;
 }
+
+.country img{
+  margin-bottom: 2rem;
+}

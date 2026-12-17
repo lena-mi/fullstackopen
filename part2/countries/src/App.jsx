@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import './App.css'
 import axios from 'axios'
 import Notification from './components/Notification.jsx'
-import Country from './components/Country.jsx'
+import {CountryShort, CountryFull} from './components/Country.jsx'
 import Search from './components/Search.jsx'
 
 function App() {
@@ -56,10 +56,10 @@ function App() {
         onChange={handleNewSearch}
       />
       {countriesFiltered.map((country) => (
-        <Country 
+        <CountryFull 
+          className = "country"
           key={country.name.common}
-          commonName={country.name.common}
-          officialName={country.name.official}/>
+          country={country}/>
       ))}
     </>
   )
