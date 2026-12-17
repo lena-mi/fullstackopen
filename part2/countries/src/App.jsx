@@ -6,8 +6,7 @@ import {CountryShort, CountryFull} from './components/Country.jsx'
 import Search from './components/Search.jsx'
 
 function App() {
-  
-  
+
   const [countries, setCountries] = useState([])
   const [search, setSearch] = useState('')
 
