@@ -5,6 +5,7 @@ import PersonForm from './PersonForm'
 import Person from './Person'
 import axios from 'axios'
 import personService from './services/persons'
+import Notification from './Notification'
 
 
 const App = () => {
@@ -30,6 +31,7 @@ const App = () => {
   const [newFilter, setNewFilter] = useState('')
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
+  const [errorMessage, setErrorMessage] = useState(null)
 
 
   const handleNewFilter = (event) => {
@@ -70,6 +72,7 @@ const App = () => {
         setPersons(persons.map((p) => (p.id === person.id?returnedPerson:p)))
         setNewName('')
         setNewNumber('')
+        
       })
       }
     } 
@@ -81,6 +84,12 @@ const App = () => {
 
       personService.create(personObject).then((returnedPerson) => {
         setPersons(persons.concat(returnedPerson))
+        setErrorMessage(
+          `Added '${returnedPerson.id}'`
+        )
+        setTimeout(() => {
+          setErrorMessage(null)
+        }, 5000)
         setNewName('')
         setNewNumber('')
       })
@@ -91,10 +100,10 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
+      <Notification message={errorMessage}/>
       <Filter value={newFilter} onChange={handleNewFilter} />
       <PersonForm newName={newName} handleNewName={handleNewName} addName={addName} newNumber={newNumber} handleNewNumber={handleNewNumber}/>
       
-      <h2>Numbers</h2>
       <h2>Numbers</h2>
       {numbersFiltered.map((person) => (
         <Person
