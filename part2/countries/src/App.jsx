@@ -56,10 +56,15 @@ function App() {
         onChange={handleNewSearch}
       />
       {countriesFiltered.map((country) => (
-        <CountryFull 
-          className = "country"
-          key={country.name.common}
-          country={country}/>
+        countriesFiltered.length === 1
+        ? <CountryFull 
+            key={country.name.common}
+            country={country}
+          />
+        : <CountryShort 
+            key={country.name.common}
+            country={country}
+          />
       ))}
     </>
   )
