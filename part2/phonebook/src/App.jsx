@@ -11,6 +11,18 @@ import Notification from './Notification'
 const App = () => {
 
   const [persons, setPersons] = useState([])
+  const [notificationMessage, setNotificationMessage] = useState(null)
+  const [notificationType, setNotificationType] = useState('')
+
+  const showNotification = (message, type) => {
+    setNotificationMessage(message)
+    setNotificationType(type)
+    setTimeout(() => {
+      setNotificationMessage(null)
+      setNotificationType('')
+    }, 5000)
+  }
+
   const hook = () => {
     console.log('effect')
     axios
@@ -18,6 +30,9 @@ const App = () => {
       .then(response => {
         console.log('promise fulfilled')
         setPersons(response.data)
+      })
+      .catch(() => {
+        showNotification('Failed to fetch phonebook data', 'error')
       })
   }
   useEffect(hook, [])
@@ -31,8 +46,6 @@ const App = () => {
   const [newFilter, setNewFilter] = useState('')
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
-  const [errorMessage, setErrorMessage] = useState(null)
-
 
   const handleNewFilter = (event) => {
     setNewFilter(event.target.value)
@@ -69,11 +82,17 @@ const App = () => {
         const updatedPerson = {...person, number: newNumber}
 
         personService.update(person.id, updatedPerson).then((returnedPerson) => {
-        setPersons(persons.map((p) => (p.id === person.id?returnedPerson:p)))
-        setNewName('')
-        setNewNumber('')
-        
-      })
+          setPersons(persons.map((p) => (p.id === person.id ? returnedPerson : p)))
+          showNotification(`Updated '${returnedPerson.name}'`, 'success')
+          setNewName('')
+          setNewNumber('')
+        }).catch(() => {
+          setPersons(currentPersons => currentPersons.filter(p => p.id !== person.id))
+          showNotification(
+            `${person.name} has already been removed from the server`,
+            'error'
+          )
+        })
       }
     } 
     else{
@@ -84,14 +103,11 @@ const App = () => {
 
       personService.create(personObject).then((returnedPerson) => {
         setPersons(persons.concat(returnedPerson))
-        setErrorMessage(
-          `Added '${returnedPerson.id}'`
-        )
-        setTimeout(() => {
-          setErrorMessage(null)
-        }, 5000)
+        showNotification(`Added '${returnedPerson.name}'`, 'success')
         setNewName('')
         setNewNumber('')
+      }).catch(() => {
+        showNotification(`Failed to add '${personObject.name}'`, 'error')
       })
 
     }
@@ -100,7 +116,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
-      <Notification message={errorMessage}/>
+      <Notification message={notificationMessage} type={notificationType}/>
       <Filter value={newFilter} onChange={handleNewFilter} />
       <PersonForm newName={newName} handleNewName={handleNewName} addName={addName} newNumber={newNumber} handleNewNumber={handleNewNumber}/>
       
