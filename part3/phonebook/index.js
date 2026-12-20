@@ -2,6 +2,8 @@ const express = require('express')
 const app = express()
 
 const morgan = require ('morgan')
+const cors = require('cors')
+const PORT = process.env.PORT || 3001
 
 let persons = [
     { 
@@ -27,6 +29,7 @@ let persons = [
 ]
 
 app.use(express.json())
+app.use(cors())
 
 morgan.token('data', (request) => JSON.stringify(request.body))
 app.use(morgan(':method :url :status :res[content-length] - :response-time ms :data'))
@@ -54,6 +57,19 @@ app.get('/api/persons/:id', (request, response) => {
   } else {
     response.status(404).end()
   }
+})
+
+app.put('/api/persons/:id', (request, response) => {
+  const id = request.params.id
+  const person = persons.find(person => person.id === id)
+
+  if (!person) {
+    return response.status(404).end()
+  }
+
+  const updatedPerson = { ...person, ...request.body, id }
+  persons = persons.map(person => person.id === id ? updatedPerson : person)
+  response.json(updatedPerson)
 })
 
 app.delete('/api/persons/:id', (request, response) => {
@@ -106,8 +122,6 @@ app.post('/api/persons', (request, response) => {
 })
 
 
-
-const PORT = 3001
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`)
 })
