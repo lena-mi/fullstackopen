@@ -8,7 +8,8 @@ const App = () => {
   const [notes, setNotes] = useState([])
   const [newNote, setNewNote] = useState('')
   const [showAll, setShowAll] = useState(true)
-  const [errorMessage, setErrorMessage] = useState(null)
+  const [newNotification, setNotification] = useState(null)
+  const [notificationType, setNotificationType] = useState(null)
 
   useEffect(() => {
     noteService.getAll().then((initialNotes) => {
@@ -36,13 +37,17 @@ const App = () => {
     noteService
       .update(id, changedNote)
       .then((returnedNote) => {
-        setNotes(notes.map((note) => (note.id !== id ? note : returnedNote)))
+        setNotes(currentNotes =>
+          currentNotes.map(note => note.id === id ? returnedNote : note)
+        )
       })
       .catch(error => {
-        alert(
-          `the note '${note.content}' was already deleted from server`
-        )
-        setNotes(notes.filter(n => n.id !== id))
+        if (error.response?.status === 404) {
+          alert(`the note '${note.content}' was already deleted from server`)
+          setNotes(currentNotes => currentNotes.filter(n => n.id !== id))
+        } else {
+          alert(`Could not update the note '${note.content}'`)
+        }
       })
   }
 
@@ -55,7 +60,7 @@ const App = () => {
   return (
     <div>
       <h1>Notes</h1>
-      <Notification message={errorMessage} />
+      <Notification message={newNotification} type={notificationType}/>
       <div>
         <button onClick={() => setShowAll(!showAll)}>
           show {showAll ? 'important' : 'all'}
