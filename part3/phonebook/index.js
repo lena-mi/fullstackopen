@@ -1,5 +1,6 @@
 const express = require('express')
 const app = express()
+const path = require('path')
 
 const morgan = require ('morgan')
 const cors = require('cors')
@@ -121,6 +122,7 @@ app.post('/api/persons', (request, response) => {
   response.json(person)
 })
 
+app.use(express.static(path.join(__dirname, 'dist')))
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`)
