@@ -3,7 +3,6 @@ import Filter from './Filter'
 // import Input from './Input'
 import PersonForm from './PersonForm'
 import Person from './Person'
-import axios from 'axios'
 import personService from './services/persons'
 import Notification from './Notification'
 
@@ -25,11 +24,10 @@ const App = () => {
 
   const hook = () => {
     console.log('effect')
-    axios
-      .get('http://localhost:3001/persons')
-      .then(response => {
-        console.log('promise fulfilled')
-        setPersons(response.data)
+    personService
+      .getAll()
+      .then(initialPersons => {
+        setPersons(initialPersons)
       })
       .catch(() => {
         showNotification('Failed to fetch phonebook data', 'error')
@@ -87,11 +85,7 @@ const App = () => {
           setNewName('')
           setNewNumber('')
         }).catch(() => {
-          setPersons(currentPersons => currentPersons.filter(p => p.id !== person.id))
-          showNotification(
-            `${person.name} has already been removed from the server`,
-            'error'
-          )
+          showNotification(`Failed to update '${person.name}'`, 'error')
         })
       }
     } 
