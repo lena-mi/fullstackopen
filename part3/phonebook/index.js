@@ -1,9 +1,24 @@
 require('dotenv').config()
+const path = require('path')
 const express = require('express')
+const morgan = require('morgan')
 const Person = require('./models/person')
 
 const app = express()
+
+app.use(express.static(path.join(__dirname, 'dist')))
 app.use(express.json())
+
+morgan.token('data', (request) => JSON.stringify(request.body))
+app.use(morgan(':method :url :status :res[content-length] - :response-time ms :data'))
+
+app.get('/info', (request, response, next) => {
+  Person.countDocuments({})
+    .then((count) => {
+      response.send(`Phonebook has info for ${count} people<br>${new Date()}`)
+    })
+    .catch((error) => next(error))
+})
 
 app.get('/api/persons', (request, response, next) => {
   Person.find({})
@@ -24,16 +39,28 @@ app.get('/api/persons/:id', (request, response, next) => {
 })
 
 app.post('/api/persons', (request, response, next) => {
-  const { name, number } = request.body
-
-  if (!name || !number) {
-    return response.status(400).json({ error: 'name or number missing' })
-  }
+  const { name, number } = request.body ?? {}
 
   const person = new Person({ name, number })
   person
     .save()
     .then((savedPerson) => response.json(savedPerson))
+    .catch((error) => next(error))
+})
+
+app.put('/api/persons/:id', (request, response, next) => {
+  const { number } = request.body ?? {}
+
+  Person.findById(request.params.id)
+    .then((person) => {
+      if (!person) {
+        return response.status(404).json({ error: 'person not found' })
+      }
+
+      // save() runs the schema validators, unlike findByIdAndUpdate by default
+      person.number = number
+      return person.save().then((updatedPerson) => response.json(updatedPerson))
+    })
     .catch((error) => next(error))
 })
 
@@ -54,6 +81,10 @@ const errorHandler = (error, request, response, next) => {
 
   if (error.name === 'CastError') {
     return response.status(400).send({ error: 'malformatted id' })
+  }
+
+  if (error.name === 'ValidationError') {
+    return response.status(400).json({ error: error.message })
   }
 
   next(error)

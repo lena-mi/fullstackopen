@@ -17,6 +17,7 @@ WORKDIR /app
 COPY part3/phonebook/package*.json ./
 RUN npm ci --omit=dev
 COPY part3/phonebook/index.js ./index.js
+COPY part3/phonebook/models ./models
 COPY --from=frontend /app/frontend/dist ./dist
 
 CMD ["npm", "start"]

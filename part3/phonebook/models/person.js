@@ -3,15 +3,27 @@ const mongoose = require('mongoose')
 const url = process.env.MONGODB_URI
 
 mongoose.set('strictQuery', false)
-console.log('connecting to', url)
+console.log('connecting to MongoDB')
 
 mongoose.connect(url, { family: 4 })
   .then(() => console.log('connected to MongoDB'))
   .catch((error) => console.log('error connecting to MongoDB:', error.message))
 
 const personSchema = new mongoose.Schema({
-  name: String,
-  number: String,
+  name: {
+    type: String,
+    minlength: 3,
+    required: true,
+  },
+  number: {
+    type: String,
+    minlength: 8,
+    validate: {
+      validator: (value) => /^\d{2,3}-\d+$/.test(value),
+      message: (props) => `${props.value} is not a valid phone number, use a format like 09-1234556 or 040-22334455`,
+    },
+    required: true,
+  },
 })
 
 personSchema.set('toJSON', {

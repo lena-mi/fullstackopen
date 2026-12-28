@@ -69,7 +69,6 @@ const App = () => {
       )
     }
   }
-  
 
   const addName = (event) => {
     event.preventDefault()
@@ -84,11 +83,12 @@ const App = () => {
           showNotification(`Updated '${returnedPerson.name}'`, 'success')
           setNewName('')
           setNewNumber('')
-        }).catch(() => {
-          showNotification(`Failed to update '${person.name}'`, 'error')
+        }).catch((error) => {
+          showNotification(error.response?.data?.error ?? `Failed to update '${person.name}'`, 'error')
         })
       }
     } 
+
     else{
       const personObject = {
         name: newName,
@@ -100,8 +100,8 @@ const App = () => {
         showNotification(`Added '${returnedPerson.name}'`, 'success')
         setNewName('')
         setNewNumber('')
-      }).catch(() => {
-        showNotification(`Failed to add '${personObject.name}'`, 'error')
+      }).catch((error) => {
+        showNotification(error.response?.data?.error ?? `Failed to add '${personObject.name}'`, 'error')
       })
 
     }

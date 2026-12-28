@@ -2,6 +2,6 @@ POST http://localhost:3001/api/persons
 Content-Type: application/json
 
 {
-  "name": "Olena Morgan",
-  "number": "044-425-81-72"
+  "name": "Olena Morgans",
+  "number": "044-4258172"
 }
